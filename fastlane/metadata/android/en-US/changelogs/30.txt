@@ -1,0 +1,12 @@
+Added:
+
+• Blocking a number now moves new messages to Blocked messages instead of using Android's block list
+• The Manage blocked numbers page now has separate Blocked in Messages and Blocked in Android sections
+• Restoring a message from a still-blocked number offers to unblock it and restore
+• Fork-specific About and Donate pages with personal links and donation methods
+• Updated translations from upstream releases
+
+Changed:
+
+• Cryptocurrency donations appear first and CoffeeTe is the only platform
+• Donate page label is now "Donate"; Reddit and Telegram links were removed

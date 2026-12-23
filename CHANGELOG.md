@@ -6,6 +6,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.13.0] - 2026-12-24
+### Added
+- Blocking a number in Messages now soft-blocks it: new SMS and MMS messages are captured under Blocked messages instead of using Android's system block list
+- Added a "Blocked in Messages" section to the existing Manage blocked numbers page, separate from "Blocked in Android", with support for adding and unblocking app-blocked numbers
+- Restoring a message from a number that is still blocked now offers to unblock the number and restore the message
+- Added fork-specific About and Donate pages: Source link, fork issue tracker, fork invite link, personal email, cryptocurrency donations, and CoffeeTe
+- Added upstream translation updates from releases 1.10.2 and 1.10.3
+
+### Changed
+- Block number confirmations now explain that calls still ring and messages go to Blocked messages
+- Blocked message reasons give the sender number priority over keyword matches
+- Donate now lists cryptocurrency first and platforms last, with CoffeeTe as the only platform
+- Renamed the Donate page label to "Donate" and removed Reddit and Telegram links
+
+### Fixed
+- Restoring number-blocked messages while the number is still blocked no longer hides them again
+
 ## [1.12.1] - 2026-10-23
 ### Added
 - Added an Advanced settings page where the regular expression used to detect verification codes can be edited, with a live test field
@@ -339,7 +356,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [#829]: https://github.com/FossifyOrg/Messages/issues/829
 [#834]: https://github.com/FossifyOrg/Messages/issues/834
 
-[Unreleased]: https://github.com/alirasoli/Messages/compare/1.12.1...HEAD
+[Unreleased]: https://github.com/alirasoli/Messages/compare/1.13.0...HEAD
+[1.13.0]: https://github.com/alirasoli/Messages/releases/tag/1.13.0
 [1.12.1]: https://github.com/alirasoli/Messages/compare/1.12.0...1.12.1
 [1.12.0]: https://github.com/alirasoli/Messages/compare/1.11.1...1.12.0
 [1.11.1]: https://github.com/alirasoli/Messages/compare/1.11.0...1.11.1
