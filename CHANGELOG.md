@@ -38,6 +38,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Blocked messages are now kept instead of being silently dropped
 - The app now installs alongside the official Fossify Messages with a separate `.blocked` app ID
 
+## [1.10.3] - 2026-11-09
+### Changed
+- Updated translations
+
+## [1.10.2] - 2026-10-21
+### Changed
+- Updated translations
+
 ## [1.10.1] - 2026-10-10
 ### Changed
 - Updated translations
@@ -336,6 +344,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [1.12.0]: https://github.com/alirasoli/Messages/compare/1.11.1...1.12.0
 [1.11.1]: https://github.com/alirasoli/Messages/compare/1.11.0...1.11.1
 [1.11.0]: https://github.com/alirasoli/Messages/releases/tag/1.11.0
+[1.10.3]: https://github.com/FossifyOrg/Messages/compare/1.10.2...1.10.3
+[1.10.2]: https://github.com/FossifyOrg/Messages/compare/1.10.1...1.10.2
 [1.10.1]: https://github.com/FossifyOrg/Messages/compare/1.10.0...1.10.1
 [1.10.0]: https://github.com/FossifyOrg/Messages/compare/1.9.1...1.10.0
 [1.9.1]: https://github.com/FossifyOrg/Messages/compare/1.9.0...1.9.1
