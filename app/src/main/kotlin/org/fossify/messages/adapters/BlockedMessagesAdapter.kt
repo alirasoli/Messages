@@ -119,8 +119,9 @@ class BlockedMessagesAdapter(
 
     private fun restoreSelected() {
         val selected = getSelectedItems()
-        val restoreMessages = {
+        val restoreMessages = { beforeRestore: () -> Unit ->
             ensureBackgroundThread {
+                beforeRestore()
                 val restored = activity.restoreBlockedMessages(selected)
                 activity.runOnUiThread {
                     val toastText = if (restored > 0) {
@@ -142,10 +143,9 @@ class BlockedMessagesAdapter(
                 positive = R.string.unblock_and_restore,
                 negative = org.fossify.commons.R.string.cancel
             ) {
-                ensureBackgroundThread {
+                restoreMessages {
                     softBlockedAddresses.forEach { activity.removeSoftBlockedNumber(it) }
                 }
-                restoreMessages()
             }
             return
         }
@@ -155,7 +155,7 @@ class BlockedMessagesAdapter(
             return
         }
 
-        restoreMessages()
+        restoreMessages {}
     }
 
     private fun deleteSelected() {
