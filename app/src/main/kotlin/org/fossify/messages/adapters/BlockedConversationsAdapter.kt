@@ -9,6 +9,9 @@ import org.fossify.messages.R
 import org.fossify.messages.activities.SimpleActivity
 import org.fossify.messages.extensions.deleteBlockedMessagesFromAddresses
 import org.fossify.messages.extensions.getBlockedMessagesFromAddresses
+import org.fossify.messages.extensions.isNumberBlockedInAndroid
+import org.fossify.messages.extensions.isNumberSoftBlocked
+import org.fossify.messages.extensions.removeSoftBlockedNumber
 import org.fossify.messages.extensions.restoreBlockedMessages
 
 class BlockedConversationsAdapter(
@@ -51,16 +54,41 @@ class BlockedConversationsAdapter(
 
     private fun restoreSelected() {
         val addresses = getSelectedItems().map { it.phoneNumber }
-        ensureBackgroundThread {
-            val messages = activity.getBlockedMessagesFromAddresses(addresses)
-            val restored = activity.restoreBlockedMessages(messages)
-            activity.runOnUiThread {
-                activity.toast(
-                    if (restored > 0) R.string.blocked_restored else org.fossify.commons.R.string.unknown_error_occurred
-                )
+        val softBlockedAddresses = addresses.filter { activity.isNumberSoftBlocked(it) }
+        if (softBlockedAddresses.isNotEmpty()) {
+            ConfirmationDialog(
+                activity = activity,
+                message = activity.getString(R.string.unblock_restore_confirmation),
+                positive = R.string.unblock_and_restore,
+                negative = org.fossify.commons.R.string.cancel
+            ) {
+                ensureBackgroundThread {
+                    softBlockedAddresses.forEach { activity.removeSoftBlockedNumber(it) }
+                    restoreAddresses(addresses)
+                }
             }
-            finishAndReload()
+            return
         }
+
+        if (addresses.any { activity.isNumberBlockedInAndroid(it) }) {
+            activity.toast(R.string.blocked_number_android_restore)
+            return
+        }
+
+        ensureBackgroundThread {
+            restoreAddresses(addresses)
+        }
+    }
+
+    private fun restoreAddresses(addresses: List<String>) {
+        val messages = activity.getBlockedMessagesFromAddresses(addresses)
+        val restored = activity.restoreBlockedMessages(messages)
+        activity.runOnUiThread {
+            activity.toast(
+                if (restored > 0) R.string.blocked_restored else org.fossify.commons.R.string.unknown_error_occurred
+            )
+        }
+        finishAndReload()
     }
 
     private fun finishAndReload() {

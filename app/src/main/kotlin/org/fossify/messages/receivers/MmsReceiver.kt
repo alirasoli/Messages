@@ -6,7 +6,6 @@ import com.bumptech.glide.Glide
 import com.klinker.android.send_message.MmsReceivedReceiver
 import org.fossify.commons.extensions.baseConfig
 import org.fossify.commons.extensions.getMyContactsCursor
-import org.fossify.commons.extensions.isNumberBlocked
 import org.fossify.commons.extensions.showErrorToast
 import org.fossify.commons.helpers.ContactLookupResult
 import org.fossify.commons.helpers.SimpleContactsHelper
@@ -19,6 +18,7 @@ import org.fossify.messages.extensions.getMMS
 import org.fossify.messages.extensions.getLatestMMS
 import org.fossify.messages.extensions.getNameFromAddress
 import org.fossify.messages.extensions.insertOrUpdateConversation
+import org.fossify.messages.extensions.isNumberBlockedForMessages
 import org.fossify.messages.extensions.keepBlockedMessage
 import org.fossify.messages.extensions.shouldUnarchive
 import org.fossify.messages.extensions.showReceivedMessageNotification
@@ -47,10 +47,10 @@ class MmsReceiver : MmsReceivedReceiver() {
 
     override fun isContentBlocked(context: Context, content: String): Boolean {
         val keyword = findBlockedKeyword(context, content, blockedAddress)
-        val reason = if (keyword != null) BLOCK_REASON_KEYWORD else blockedReason
+        val reason = blockedReason ?: if (keyword != null) BLOCK_REASON_KEYWORD else null
         if (reason == null) return false
 
-        if (keyword != null) {
+        if (reason == BLOCK_REASON_KEYWORD && keyword != null) {
             // the message stays blocked, but its verification code is still copied
             context.autoCopyVerificationCode(content)
         }
@@ -62,7 +62,7 @@ class MmsReceiver : MmsReceivedReceiver() {
     }
 
     private fun getAddressBlockReason(context: Context, address: String): Int? {
-        if (context.isNumberBlocked(address)) return BLOCK_REASON_NUMBER
+        if (context.isNumberBlockedForMessages(address)) return BLOCK_REASON_NUMBER
         if (context.baseConfig.blockUnknownNumbers) {
             val privateCursor = context.getMyContactsCursor(favoritesOnly = false, withPhoneNumbersOnly = true)
             val result = SimpleContactsHelper(context).existsSync(address, privateCursor)

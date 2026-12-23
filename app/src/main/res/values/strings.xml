@@ -222,6 +222,21 @@
     <string name="blocked_reason_keyword">Blocked keyword: %1$s</string>
     <string name="blocked_reason_number">Blocked number</string>
     <string name="blocked_reason_unknown">Unknown sender</string>
+    <string name="block_messages_confirmation">Block messages from %1$s? Calls will still ring. New messages will be moved to Blocked messages.</string>
+    <string name="unblock_restore_confirmation">This number is still blocked in Messages. Unblock it and restore the selected messages?</string>
+    <string name="unblock_and_restore">Unblock and restore</string>
+    <string name="blocked_number_android_restore">This number is blocked in Android. Unblock it in Android settings before restoring messages.</string>
+    <string name="blocked_in_messages_title">Blocked in Messages</string>
+    <string name="blocked_in_messages_description">Incoming messages from these numbers go to Blocked messages. Calls still ring.</string>
+    <string name="blocked_in_android_title">Blocked in Android</string>
+    <string name="blocked_in_android_description">Android blocks these numbers for calls and messages. Messages from them may never reach the app.</string>
+    <string name="blocked_in_messages_empty">No numbers are blocked in Messages.</string>
+    <string name="add_blocked_in_messages">Add number</string>
+    <string name="blocked_in_messages_supporting">Messages only · %1$d blocked</string>
+    <string name="add_blocked_number_in_messages_title">Block in Messages</string>
+    <string name="add_blocked_number_in_messages_hint">Phone number</string>
+    <string name="add_blocked_number_in_messages_description">Incoming messages from this number will be moved to Blocked messages. Calls will still ring.</string>
+    <string name="blocked_in_messages_add_duplicate">This number is already blocked in Messages</string>
     <!--
         Haven't found some strings? There's more at
         https://github.com/FossifyOrg/Commons/tree/master/commons/src/main/res

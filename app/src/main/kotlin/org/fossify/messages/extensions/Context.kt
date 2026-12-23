@@ -37,7 +37,6 @@ import org.fossify.commons.extensions.getLongValue
 import org.fossify.commons.extensions.getMyContactsCursor
 import org.fossify.commons.extensions.getStringValue
 import org.fossify.commons.extensions.hasPermission
-import org.fossify.commons.extensions.isNumberBlocked
 import org.fossify.commons.extensions.normalizeString
 import org.fossify.commons.extensions.notificationManager
 import org.fossify.commons.extensions.queryCursor
@@ -141,10 +140,13 @@ fun Context.getMessages(
 
     val blockStatus = HashMap<String, Boolean>()
     val blockedNumbers = getBlockedNumbers()
+    val softBlockedNumbers = getSoftBlockedNumbers()
     var messages = ArrayList<Message>()
     queryCursor(uri, projection, selection, selectionArgs, sortOrder, showErrors = true) { cursor ->
         val senderNumber = cursor.getStringValue(Sms.ADDRESS) ?: return@queryCursor
-        val isNumberBlocked = blockStatus.getOrPut(senderNumber) { isNumberBlocked(senderNumber, blockedNumbers) }
+        val isNumberBlocked = blockStatus.getOrPut(senderNumber) {
+            isNumberBlockedForMessages(senderNumber, softBlockedNumbers, blockedNumbers)
+        }
         if (isNumberBlocked) {
             return@queryCursor
         }
@@ -383,6 +385,7 @@ fun Context.getConversations(
     val conversations = ArrayList<Conversation>()
     val simpleContactHelper = SimpleContactsHelper(this)
     val blockedNumbers = getBlockedNumbers()
+    val softBlockedNumbers = getSoftBlockedNumbers()
     val unreadMap = getUnreadCountsByThread()
     try {
         queryCursorUnsafe(
@@ -414,8 +417,9 @@ fun Context.getConversations(
                 rawIds.split(" ").filter { it.areDigitsOnly() }.map { it.toInt() }.toMutableList()
             val phoneNumbers = getThreadPhoneNumbers(recipientIds)
             if (phoneNumbers.isEmpty() || phoneNumbers.any {
-                    isNumberBlocked(
+                    isNumberBlockedForMessages(
                         it,
+                        softBlockedNumbers,
                         blockedNumbers
                     )
                 }) {
@@ -748,13 +752,14 @@ fun Context.getSuggestedContacts(
 
     val sortOrder = "${Sms.DATE} DESC LIMIT 50"
     val blockedNumbers = getBlockedNumbers()
+    val softBlockedNumbers = getSoftBlockedNumbers()
 
     queryCursor(uri, projection, null, null, sortOrder, showErrors = true) { cursor ->
         val senderNumber = cursor.getStringValue(Sms.ADDRESS) ?: return@queryCursor
         val namePhoto = getNameAndPhotoFromPhoneNumber(senderNumber)
         var senderName = namePhoto.name
         var photoUri = namePhoto.photoUri ?: ""
-        if (isNumberBlocked(senderNumber, blockedNumbers)) {
+        if (isNumberBlockedForMessages(senderNumber, softBlockedNumbers, blockedNumbers)) {
             return@queryCursor
         } else if (namePhoto.name == senderNumber) {
             if (privateContacts.isNotEmpty()) {

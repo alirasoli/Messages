@@ -53,7 +53,6 @@ import com.google.gson.reflect.TypeToken
 import org.fossify.commons.dialogs.ConfirmationDialog
 import org.fossify.commons.dialogs.PermissionRequiredDialog
 import org.fossify.commons.dialogs.RadioGroupDialog
-import org.fossify.commons.extensions.addBlockedNumber
 import org.fossify.commons.extensions.applyColorFilter
 import org.fossify.commons.extensions.beGone
 import org.fossify.commons.extensions.beVisible
@@ -117,6 +116,7 @@ import org.fossify.messages.extensions.config
 import org.fossify.messages.extensions.conversationsDB
 import org.fossify.messages.extensions.copyToUri
 import org.fossify.messages.extensions.createTemporaryThread
+import org.fossify.messages.extensions.addSoftBlockedNumber
 import org.fossify.messages.extensions.deleteConversation
 import org.fossify.messages.extensions.deleteMessage
 import org.fossify.messages.extensions.deleteScheduledMessage
@@ -1158,14 +1158,14 @@ class ThreadActivity : SimpleActivity() {
         val numbers = participants.getAddresses()
         val numbersString = TextUtils.join(", ", numbers)
         val question = String.format(
-            resources.getString(org.fossify.commons.R.string.block_confirmation),
+            resources.getString(R.string.block_messages_confirmation),
             numbersString
         )
 
         ConfirmationDialog(this, question) {
             ensureBackgroundThread {
                 numbers.forEach {
-                    addBlockedNumber(it)
+                    addSoftBlockedNumber(it)
                 }
                 refreshConversations()
                 finish()

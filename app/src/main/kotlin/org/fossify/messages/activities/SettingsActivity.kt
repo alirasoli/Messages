@@ -3,7 +3,6 @@ package org.fossify.messages.activities
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.result.contract.ActivityResultContracts
-import org.fossify.commons.activities.ManageBlockedNumbersActivity
 import org.fossify.commons.dialogs.ChangeDateTimeFormatDialog
 import org.fossify.commons.dialogs.ConfirmationDialog
 import org.fossify.commons.dialogs.RadioGroupDialog
@@ -38,6 +37,7 @@ import org.fossify.messages.extensions.applyKeywordCleanup
 import org.fossify.messages.extensions.config
 import org.fossify.messages.extensions.findKeywordCleanupMatches
 import org.fossify.messages.extensions.emptyMessagesRecycleBin
+import org.fossify.messages.extensions.getSoftBlockedNumbers
 import org.fossify.messages.extensions.messagesDB
 import org.fossify.messages.helpers.FILE_SIZE_100_KB
 import org.fossify.messages.helpers.FILE_SIZE_1_MB
@@ -52,6 +52,7 @@ import org.fossify.messages.helpers.LOCK_SCREEN_SENDER_MESSAGE
 import org.fossify.messages.helpers.MessagesImporter
 import org.fossify.messages.helpers.refreshConversations
 import java.util.Locale
+import java.util.Objects
 import kotlin.system.exitProcess
 
 class SettingsActivity : SimpleActivity() {
@@ -131,7 +132,7 @@ class SettingsActivity : SimpleActivity() {
         updateTextColors(binding.settingsNestedScrollview)
 
         if (
-            blockedNumbersAtPause != -1 && blockedNumbersAtPause != getBlockedNumbers().hashCode()
+            blockedNumbersAtPause != -1 && blockedNumbersAtPause != getNumberBlockStateHash()
         ) {
             refreshConversations()
         }
@@ -172,7 +173,7 @@ class SettingsActivity : SimpleActivity() {
 
     override fun onPause() {
         super.onPause()
-        blockedNumbersAtPause = getBlockedNumbers().hashCode()
+        blockedNumbersAtPause = getNumberBlockStateHash()
     }
 
     private fun setupCustomizeColors() = binding.apply {
@@ -217,10 +218,14 @@ class SettingsActivity : SimpleActivity() {
             getString(org.fossify.commons.R.string.manage_blocked_numbers)
         settingsManageBlockedNumbersHolder.beVisible()
         settingsManageBlockedNumbersHolder.setOnClickListener {
-            Intent(this@SettingsActivity, ManageBlockedNumbersActivity::class.java).apply {
+            Intent(this@SettingsActivity, ForkManageBlockedNumbersActivity::class.java).apply {
                 startActivity(this)
             }
         }
+    }
+
+    private fun getNumberBlockStateHash(): Int {
+        return Objects.hash(getBlockedNumbers(), getSoftBlockedNumbers())
     }
 
     private fun setupManageBlockedKeywords() = binding.apply {

@@ -6,7 +6,6 @@ import android.content.Intent
 import android.provider.Telephony
 import org.fossify.commons.extensions.baseConfig
 import org.fossify.commons.extensions.getMyContactsCursor
-import org.fossify.commons.extensions.isNumberBlocked
 import org.fossify.commons.helpers.ContactLookupResult
 import org.fossify.commons.helpers.SimpleContactsHelper
 import org.fossify.commons.helpers.ensureBackgroundThread
@@ -19,6 +18,7 @@ import org.fossify.messages.extensions.getNotificationBitmap
 import org.fossify.messages.extensions.getThreadId
 import org.fossify.messages.extensions.insertNewSMS
 import org.fossify.messages.extensions.insertOrUpdateConversation
+import org.fossify.messages.extensions.isNumberBlockedForMessages
 import org.fossify.messages.extensions.keepBlockedMessage
 import org.fossify.messages.extensions.messagesDB
 import org.fossify.messages.extensions.shouldUnarchive
@@ -53,6 +53,11 @@ class SmsReceiver : BroadcastReceiver() {
                 val date = System.currentTimeMillis()
                 val subscriptionId = intent.getIntExtra("subscription", -1)
 
+                if (appContext.isNumberBlockedForMessages(address)) {
+                    appContext.keepBlockedMessage(address, body, date, subscriptionId, BLOCK_REASON_NUMBER)
+                    return@ensureBackgroundThread
+                }
+
                 val blockedKeyword = findBlockedKeyword(appContext, body, address)
                 if (blockedKeyword != null) {
                     // the message stays blocked, but its verification code is still copied
@@ -60,11 +65,6 @@ class SmsReceiver : BroadcastReceiver() {
                     appContext.keepBlockedMessage(
                         address, body, date, subscriptionId, BLOCK_REASON_KEYWORD, blockedKeyword
                     )
-                    return@ensureBackgroundThread
-                }
-
-                if (appContext.isNumberBlocked(address)) {
-                    appContext.keepBlockedMessage(address, body, date, subscriptionId, BLOCK_REASON_NUMBER)
                     return@ensureBackgroundThread
                 }
 

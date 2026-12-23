@@ -1,4 +1,4 @@
-@file:Suppress("MagicNumber")
+@file:Suppress("MagicNumber", "MaxLineLength")
 package org.fossify.messages.databases
 
 import android.content.Context
@@ -15,6 +15,7 @@ import org.fossify.messages.interfaces.ConversationsDao
 import org.fossify.messages.interfaces.DraftsDao
 import org.fossify.messages.interfaces.MessageAttachmentsDao
 import org.fossify.messages.interfaces.MessagesDao
+import org.fossify.messages.interfaces.SoftBlockedNumbersDao
 import org.fossify.messages.models.Attachment
 import org.fossify.messages.models.BlockedMessage
 import org.fossify.messages.models.Conversation
@@ -22,6 +23,7 @@ import org.fossify.messages.models.Draft
 import org.fossify.messages.models.Message
 import org.fossify.messages.models.MessageAttachment
 import org.fossify.messages.models.RecycleBinMessage
+import org.fossify.messages.models.SoftBlockedNumber
 
 @Database(
     entities = [
@@ -31,9 +33,10 @@ import org.fossify.messages.models.RecycleBinMessage
         Message::class,
         RecycleBinMessage::class,
         Draft::class,
-        BlockedMessage::class
+        BlockedMessage::class,
+        SoftBlockedNumber::class
     ],
-    version = 13
+    version = 14
 )
 @TypeConverters(Converters::class)
 abstract class MessagesDatabase : RoomDatabase() {
@@ -49,6 +52,8 @@ abstract class MessagesDatabase : RoomDatabase() {
     abstract fun DraftsDao(): DraftsDao
 
     abstract fun BlockedMessagesDao(): BlockedMessagesDao
+
+    abstract fun SoftBlockedNumbersDao(): SoftBlockedNumbersDao
 
     companion object {
         private var db: MessagesDatabase? = null
@@ -75,6 +80,7 @@ abstract class MessagesDatabase : RoomDatabase() {
                             .addMigrations(MIGRATION_10_11)
                             .addMigrations(MIGRATION_11_12)
                             .addMigrations(MIGRATION_12_13)
+                            .addMigrations(MIGRATION_13_14)
                             .build()
                     }
                 }
@@ -194,6 +200,15 @@ abstract class MessagesDatabase : RoomDatabase() {
         private val MIGRATION_12_13 = object : Migration(12, 13) {
             override fun migrate(db: SupportSQLiteDatabase) {
                 db.execSQL("ALTER TABLE blocked_messages ADD COLUMN seen INTEGER NOT NULL DEFAULT 0")
+            }
+        }
+
+        private val MIGRATION_13_14 = object : Migration(13, 14) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.apply {
+                    execSQL("CREATE TABLE IF NOT EXISTS `soft_blocked_numbers` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `number` TEXT NOT NULL, `normalized_number` TEXT NOT NULL, `number_to_compare` TEXT NOT NULL, `created_at` INTEGER NOT NULL)")
+                    execSQL("CREATE UNIQUE INDEX IF NOT EXISTS `index_soft_blocked_numbers_number_to_compare` ON `soft_blocked_numbers` (`number_to_compare`)")
+                }
             }
         }
     }

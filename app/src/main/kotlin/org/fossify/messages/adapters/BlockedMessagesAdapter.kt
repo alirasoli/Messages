@@ -14,6 +14,9 @@ import org.fossify.messages.R
 import org.fossify.messages.activities.SimpleActivity
 import org.fossify.messages.databinding.ItemBlockedMessageBinding
 import org.fossify.messages.extensions.deleteBlockedMessages
+import org.fossify.messages.extensions.isNumberBlockedInAndroid
+import org.fossify.messages.extensions.isNumberSoftBlocked
+import org.fossify.messages.extensions.removeSoftBlockedNumber
 import org.fossify.messages.extensions.restoreBlockedMessages
 import org.fossify.messages.helpers.BLOCK_REASON_KEYWORD
 import org.fossify.messages.helpers.BLOCK_REASON_NUMBER
@@ -116,15 +119,43 @@ class BlockedMessagesAdapter(
 
     private fun restoreSelected() {
         val selected = getSelectedItems()
-        ensureBackgroundThread {
-            val restored = activity.restoreBlockedMessages(selected)
-            activity.runOnUiThread {
-                activity.toast(
-                    if (restored > 0) R.string.blocked_restored else org.fossify.commons.R.string.unknown_error_occurred
-                )
-                finishAndReload()
+        val restoreMessages = {
+            ensureBackgroundThread {
+                val restored = activity.restoreBlockedMessages(selected)
+                activity.runOnUiThread {
+                    val toastText = if (restored > 0) {
+                        R.string.blocked_restored
+                    } else {
+                        org.fossify.commons.R.string.unknown_error_occurred
+                    }
+                    activity.toast(toastText)
+                    finishAndReload()
+                }
             }
         }
+
+        val softBlockedAddresses = selected.map { it.address }.distinct().filter { activity.isNumberSoftBlocked(it) }
+        if (softBlockedAddresses.isNotEmpty()) {
+            ConfirmationDialog(
+                activity = activity,
+                message = activity.getString(R.string.unblock_restore_confirmation),
+                positive = R.string.unblock_and_restore,
+                negative = org.fossify.commons.R.string.cancel
+            ) {
+                ensureBackgroundThread {
+                    softBlockedAddresses.forEach { activity.removeSoftBlockedNumber(it) }
+                }
+                restoreMessages()
+            }
+            return
+        }
+
+        if (selected.any { activity.isNumberBlockedInAndroid(it.address) }) {
+            activity.toast(R.string.blocked_number_android_restore)
+            return
+        }
+
+        restoreMessages()
     }
 
     private fun deleteSelected() {

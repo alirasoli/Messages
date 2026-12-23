@@ -91,6 +91,10 @@ fun Context.getBlockedMessagesFromAddresses(addresses: List<String>): List<Block
 fun Context.restoreBlockedMessages(messages: List<BlockedMessage>): Int {
     var restored = 0
     messages.forEach { message ->
+        if (isNumberBlockedForMessages(message.address)) {
+            return@forEach
+        }
+
         val threadId = getThreadId(message.address)
         if (threadId == 0L) {
             return@forEach
