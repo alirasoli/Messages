@@ -3,7 +3,9 @@ package org.fossify.messages.extensions
 import android.content.Context
 import android.provider.Telephony.Sms
 import org.fossify.commons.extensions.getMyContactsCursor
-import org.fossify.commons.helpers.SimpleContactsHelper
+import org.fossify.commons.extensions.normalizePhoneNumber
+import org.fossify.commons.helpers.MyContactsContentProvider
+import org.fossify.commons.models.SimpleContact
 import org.fossify.messages.helpers.refreshConversations
 import org.fossify.messages.helpers.refreshMessages
 import org.fossify.messages.interfaces.BlockedMessagesDao
@@ -12,6 +14,7 @@ import org.fossify.messages.models.Conversation
 import java.util.concurrent.TimeUnit
 
 private const val SQL_CHUNK_SIZE = 500
+private const val PHONE_MATCH_DIGITS = 9
 
 val Context.blockedMessagesDB: BlockedMessagesDao
     get() = getMessagesDB().BlockedMessagesDao()
@@ -52,28 +55,51 @@ fun Context.purgeExpiredBlockedMessages() {
 }
 
 fun Context.getBlockedConversations(): ArrayList<Conversation> {
-    val helper = SimpleContactsHelper(this)
-    val conversations = blockedMessagesDB.getAll().groupBy { it.address }.map { (address, messages) ->
-        val latest = messages.first()
-        val unseen = messages.count { !it.seen }
-        val name = getMyContactsCursor(favoritesOnly = false, withPhoneNumbersOnly = true).use {
-            getNameFromAddress(address, it)
+    val summaries = blockedMessagesDB.getConversationSummaries()
+    if (summaries.isEmpty()) {
+        return ArrayList()
+    }
+
+    val privateContacts = getMyContactsCursor(favoritesOnly = false, withPhoneNumbersOnly = true).use {
+        MyContactsContentProvider.getSimpleContacts(this, it)
+    }
+    val privateContactsByNumber = HashMap<String, SimpleContact>()
+    privateContacts.forEach { contact ->
+        contact.phoneNumbers.forEach { phoneNumber ->
+            privateContactsByNumber.putIfAbsent(phoneLookupKey(phoneNumber.normalizedNumber), contact)
         }
+    }
+
+    val conversations = summaries.map { summary ->
+        val address = summary.address
+        val namePhoto = getNameAndPhotoFromPhoneNumber(address)
+        val privateContact = if (namePhoto.name == address) {
+            privateContactsByNumber[phoneLookupKey(address)]
+        } else {
+            null
+        }
+        val name = privateContact?.name ?: namePhoto.name
+        val photoUri = namePhoto.photoUri ?: privateContact?.photoUri
 
         Conversation(
             threadId = address.hashCode().toLong(),
-            snippet = latest.body,
-            date = (latest.date / 1000).toInt(),
-            read = unseen == 0,
-            title = if (messages.size > 1) "$name (${messages.size})" else name,
-            photoUri = helper.getPhotoUriFromPhoneNumber(address),
+            snippet = summary.snippet,
+            date = (summary.date / 1000).toInt(),
+            read = summary.unseenCount == 0,
+            title = if (summary.messageCount > 1) "$name (${summary.messageCount})" else name,
+            photoUri = photoUri.orEmpty(),
             isGroupConversation = false,
             phoneNumber = address,
-            unreadCount = unseen
+            unreadCount = summary.unseenCount
         )
     }
 
     return ArrayList(conversations)
+}
+
+private fun phoneLookupKey(number: String): String {
+    val digits = number.normalizePhoneNumber().filter { it.isDigit() }
+    return if (digits.isNotEmpty()) digits.takeLast(PHONE_MATCH_DIGITS) else number
 }
 
 fun Context.deleteBlockedMessages(ids: List<Long>) {
