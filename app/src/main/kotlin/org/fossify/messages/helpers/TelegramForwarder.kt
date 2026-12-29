@@ -23,7 +23,10 @@ object TelegramForwarder {
         val token = config.telegramBotToken.trim()
         val chatId = config.telegramChatId.trim()
         if (token.isEmpty() || chatId.isEmpty()) return
-        if (config.telegramOnlySelectedContacts &&
+        val codeRegex = config.getCodeRegex()
+        val hasCode = findCodeRange(body, codeRegex) != null
+        if (!hasCode &&
+            config.telegramOnlySelectedContacts &&
             !TelegramContacts.matchesAddress(config.telegramSelectedContacts, address)
         ) {
             return
@@ -34,7 +37,7 @@ object TelegramForwarder {
             body = body,
             date = date,
             onlyCodes = config.telegramOnlyCodes,
-            codeRegex = config.getCodeRegex()
+            codeRegex = codeRegex
         ) ?: return
         runCatching { TelegramApi.sendMessage(token, chatId, text) }
     }
