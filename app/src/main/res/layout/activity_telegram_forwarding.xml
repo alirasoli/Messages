@@ -101,6 +101,17 @@
             </org.fossify.commons.views.MyTextInputLayout>
 
             <org.fossify.commons.views.MyTextView
+                android:id="@+id/telegram_send_test"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/small_margin"
+                android:background="@drawable/ripple_all_corners"
+                android:gravity="center"
+                android:padding="@dimen/activity_margin"
+                android:text="@string/telegram_send_test"
+                android:textSize="@dimen/bigger_text_size" />
+
+            <org.fossify.commons.views.MyTextView
                 android:id="@+id/telegram_help"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -183,17 +194,6 @@
                     android:layout_centerVertical="true" />
 
             </RelativeLayout>
-
-            <org.fossify.commons.views.MyTextView
-                android:id="@+id/telegram_send_test"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/small_margin"
-                android:background="@drawable/ripple_all_corners"
-                android:gravity="center"
-                android:padding="@dimen/activity_margin"
-                android:text="@string/telegram_send_test"
-                android:textSize="@dimen/bigger_text_size" />
 
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
