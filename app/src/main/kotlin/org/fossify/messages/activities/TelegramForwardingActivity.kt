@@ -3,10 +3,8 @@ package org.fossify.messages.activities
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
-import org.fossify.commons.extensions.getProperPrimaryColor
 import org.fossify.commons.extensions.showErrorToast
 import org.fossify.commons.extensions.toast
-import org.fossify.commons.extensions.underlineText
 import org.fossify.commons.extensions.updateTextColors
 import org.fossify.commons.extensions.value
 import org.fossify.commons.extensions.viewBinding
@@ -21,10 +19,6 @@ import org.fossify.messages.helpers.TelegramForwarder
 class TelegramForwardingActivity : SimpleActivity() {
 
     private val binding by viewBinding(ActivityTelegramForwardingBinding::inflate)
-
-    private companion object {
-        const val DISABLED_ALPHA = 0.4f
-    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -42,15 +36,6 @@ class TelegramForwardingActivity : SimpleActivity() {
         super.onResume()
         setupTopAppBar(binding.telegramAppbar, NavigationIcon.Arrow)
         updateTextColors(binding.telegramHolder)
-        val primaryColor = getProperPrimaryColor()
-        binding.telegramDetectChat.apply {
-            underlineText()
-            setTextColor(primaryColor)
-        }
-        binding.telegramSendTest.apply {
-            underlineText()
-            setTextColor(primaryColor)
-        }
     }
 
     private fun setupFields() = binding.apply {
@@ -90,9 +75,7 @@ class TelegramForwardingActivity : SimpleActivity() {
         val hasToken = config.telegramBotToken.isNotBlank()
         val hasChatId = config.telegramChatId.isNotBlank()
         telegramDetectChat.isEnabled = enabled && hasToken
-        telegramDetectChat.alpha = if (telegramDetectChat.isEnabled) 1f else DISABLED_ALPHA
         telegramSendTest.isEnabled = enabled && hasToken && hasChatId
-        telegramSendTest.alpha = if (telegramSendTest.isEnabled) 1f else DISABLED_ALPHA
     }
 
     private fun detectChat() {

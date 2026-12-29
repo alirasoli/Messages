@@ -40,6 +40,7 @@
                 android:layout_height="wrap_content"
                 android:layout_margin="@dimen/activity_margin"
                 android:background="@drawable/telegram_warning_background"
+                android:justificationMode="inter_word"
                 android:padding="@dimen/activity_margin"
                 android:text="@string/telegram_network_warning"
                 android:textSize="@dimen/bigger_text_size" />
@@ -97,13 +98,13 @@
 
             </org.fossify.commons.views.MyTextInputLayout>
 
-            <org.fossify.commons.views.MyTextView
+            <com.google.android.material.button.MaterialButton
                 android:id="@+id/telegram_detect_chat"
+                style="@style/Widget.Material3.Button.OutlinedButton"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/small_margin"
-                android:background="@drawable/ripple_all_corners"
-                android:padding="@dimen/activity_margin"
+                android:layout_marginStart="@dimen/activity_margin"
+                android:layout_marginEnd="@dimen/activity_margin"
                 android:text="@string/telegram_detect_chat" />
 
             <org.fossify.commons.views.MyTextView
@@ -111,7 +112,9 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:alpha="0.8"
+                android:justificationMode="inter_word"
                 android:paddingStart="@dimen/activity_margin"
+                android:paddingTop="@dimen/activity_margin"
                 android:paddingEnd="@dimen/activity_margin"
                 android:paddingBottom="@dimen/activity_margin"
                 android:text="@string/telegram_help" />
@@ -141,13 +144,13 @@
                 android:paddingBottom="@dimen/activity_margin"
                 android:text="@string/telegram_only_codes_description" />
 
-            <org.fossify.commons.views.MyTextView
+            <com.google.android.material.button.MaterialButton
                 android:id="@+id/telegram_send_test"
+                style="@style/Widget.Material3.Button"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/small_margin"
-                android:background="@drawable/ripple_all_corners"
-                android:padding="@dimen/activity_margin"
+                android:layout_marginStart="@dimen/activity_margin"
+                android:layout_marginEnd="@dimen/activity_margin"
                 android:text="@string/telegram_send_test" />
 
         </LinearLayout>
