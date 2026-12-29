@@ -4,20 +4,29 @@ import android.content.res.ColorStateList
 import android.os.Bundle
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import org.fossify.commons.dialogs.ConfirmationDialog
 import org.fossify.commons.extensions.applyColorFilter
 import org.fossify.commons.extensions.getBottomNavigationBackgroundColor
 import org.fossify.commons.extensions.getMyContactsCursor
 import org.fossify.commons.extensions.getProperBackgroundColor
 import org.fossify.commons.extensions.getProperTextColor
+import org.fossify.commons.extensions.toast
 import org.fossify.commons.extensions.viewBinding
 import org.fossify.commons.helpers.NavigationIcon
 import org.fossify.commons.helpers.ensureBackgroundThread
+import org.fossify.messages.R
 import org.fossify.messages.adapters.BlockedThreadAdapter
 import org.fossify.messages.databinding.ActivityBlockedThreadBinding
 import org.fossify.messages.extensions.blockedMessagesDB
+import org.fossify.messages.extensions.deleteBlockedMessagesFromAddresses
+import org.fossify.messages.extensions.getBlockedMessagesFromAddresses
 import org.fossify.messages.extensions.getNameAndPhotoFromPhoneNumber
 import org.fossify.messages.extensions.getNameFromAddress
+import org.fossify.messages.extensions.isNumberBlockedInAndroid
+import org.fossify.messages.extensions.isNumberSoftBlocked
 import org.fossify.messages.extensions.onScroll
+import org.fossify.messages.extensions.removeSoftBlockedNumber
+import org.fossify.messages.extensions.restoreBlockedMessages
 import org.fossify.messages.helpers.BLOCKED_ADDRESS
 import org.fossify.messages.helpers.MESSAGES_LIMIT
 import org.fossify.messages.models.BlockedMessage
@@ -25,6 +34,7 @@ import org.fossify.messages.models.BlockedThreadItem
 import org.fossify.messages.models.BlockedThreadItem.DateHeader
 import org.fossify.messages.models.BlockedThreadItem.MessageItem
 
+@Suppress("TooManyFunctions")
 class BlockedThreadActivity : SimpleActivity() {
     private val binding by viewBinding(ActivityBlockedThreadBinding::inflate)
     private var address = ""
@@ -40,6 +50,8 @@ class BlockedThreadActivity : SimpleActivity() {
         address = intent.getStringExtra(BLOCKED_ADDRESS).orEmpty()
         senderName = address
         binding.blockedThreadToolbar.title = address
+        setupOptionsMenu()
+        refreshMenuItems()
 
         setupEdgeToEdge(padBottomImeAndSystem = listOf(binding.blockedThreadMessagesList))
         setupMaterialScrollListener(
@@ -58,6 +70,25 @@ class BlockedThreadActivity : SimpleActivity() {
             navigationIcon = NavigationIcon.Arrow,
             topBarColor = getProperBackgroundColor()
         )
+    }
+
+    private fun setupOptionsMenu() {
+        binding.blockedThreadToolbar.inflateMenu(R.menu.menu_blocked_thread)
+        binding.blockedThreadToolbar.setOnMenuItemClickListener { menuItem ->
+            when (menuItem.itemId) {
+                R.id.blocked_thread_delete -> askConfirmDelete()
+                R.id.blocked_thread_restore -> askConfirmRestore()
+                else -> return@setOnMenuItemClickListener false
+            }
+            return@setOnMenuItemClickListener true
+        }
+    }
+
+    private fun refreshMenuItems() {
+        binding.blockedThreadToolbar.menu.apply {
+            findItem(R.id.blocked_thread_delete).isVisible = messages.isNotEmpty()
+            findItem(R.id.blocked_thread_restore).isVisible = messages.isNotEmpty()
+        }
     }
 
     private fun setupScrollListener() {
@@ -121,7 +152,70 @@ class BlockedThreadActivity : SimpleActivity() {
                 messages = ArrayList(latestMessages)
                 allMessagesFetched = latestMessages.size < MESSAGES_LIMIT
                 loadingOlderMessages = false
+                refreshMenuItems()
                 updateThreadItems(scrollToBottom = true)
+            }
+        }
+    }
+
+    private fun askConfirmDelete() {
+        ConfirmationDialog(this, getString(R.string.delete_whole_conversation_confirmation)) {
+            ensureBackgroundThread {
+                try {
+                    deleteBlockedMessagesFromAddresses(listOf(address))
+                } catch (_: RuntimeException) {
+                }
+                runOnUiThread { finish() }
+            }
+        }
+    }
+
+    private fun askConfirmRestore() {
+        ensureBackgroundThread {
+            val blockedMessages = try {
+                getBlockedMessagesFromAddresses(listOf(address))
+            } catch (_: RuntimeException) {
+                emptyList()
+            }
+            if (blockedMessages.isEmpty()) {
+                return@ensureBackgroundThread
+            }
+
+            runOnUiThread {
+                if (isNumberSoftBlocked(address)) {
+                    ConfirmationDialog(
+                        activity = this,
+                        message = getString(R.string.unblock_restore_confirmation),
+                        positive = R.string.unblock_and_restore,
+                        negative = org.fossify.commons.R.string.cancel
+                    ) {
+                        restoreConversation(blockedMessages) { removeSoftBlockedNumber(address) }
+                    }
+                } else if (isNumberBlockedInAndroid(address)) {
+                    toast(R.string.blocked_number_android_restore)
+                } else {
+                    restoreConversation(blockedMessages) {}
+                }
+            }
+        }
+    }
+
+    private fun restoreConversation(blockedMessages: List<BlockedMessage>, beforeRestore: () -> Unit) {
+        ensureBackgroundThread {
+            beforeRestore()
+            val restored = try {
+                restoreBlockedMessages(blockedMessages)
+            } catch (_: RuntimeException) {
+                0
+            }
+            runOnUiThread {
+                val toastText = if (restored > 0) {
+                    R.string.blocked_restored
+                } else {
+                    org.fossify.commons.R.string.unknown_error_occurred
+                }
+                toast(toastText)
+                finish()
             }
         }
     }

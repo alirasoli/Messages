@@ -12,6 +12,7 @@ import org.fossify.commons.extensions.beVisible
 import org.fossify.commons.extensions.copyToClipboard
 import org.fossify.commons.extensions.formatDateOrTime
 import org.fossify.commons.extensions.getTextSize
+import org.fossify.commons.extensions.shareTextIntent
 import org.fossify.commons.extensions.toast
 import org.fossify.commons.helpers.ensureBackgroundThread
 import org.fossify.commons.views.MyRecyclerView
@@ -19,6 +20,7 @@ import org.fossify.messages.R
 import org.fossify.messages.activities.SimpleActivity
 import org.fossify.messages.databinding.ItemMessageBinding
 import org.fossify.messages.databinding.ItemThreadDateTimeBinding
+import org.fossify.messages.dialogs.SelectTextDialog
 import org.fossify.messages.extensions.deleteBlockedMessages
 import org.fossify.messages.extensions.isNumberBlockedInAndroid
 import org.fossify.messages.extensions.isNumberSoftBlocked
@@ -57,7 +59,12 @@ class BlockedThreadAdapter(
     override fun getActionMenuId() = R.menu.cab_blocked_messages
 
     override fun prepareActionMode(menu: Menu) {
-        menu.findItem(R.id.cab_blocked_copy).isVisible = isOneItemSelected()
+        val hasText = getSelectedItems().any { it.body.isNotEmpty() }
+        menu.apply {
+            findItem(R.id.cab_blocked_copy).isVisible = hasText
+            findItem(R.id.cab_blocked_share).isVisible = isOneItemSelected() && hasText
+            findItem(R.id.cab_blocked_select_text).isVisible = isOneItemSelected() && hasText
+        }
     }
 
     override fun actionItemPressed(id: Int) {
@@ -67,9 +74,11 @@ class BlockedThreadAdapter(
 
         when (id) {
             R.id.cab_blocked_copy -> copyText()
+            R.id.cab_blocked_share -> shareText()
+            R.id.cab_blocked_select_text -> selectText()
             R.id.cab_blocked_restore -> restoreSelected()
             R.id.cab_blocked_delete -> askConfirmDelete()
-            R.id.cab_select_all -> selectAll()
+            R.id.cab_blocked_select_all -> selectAll()
         }
     }
 
@@ -130,6 +139,11 @@ class BlockedThreadAdapter(
                         threadMessageBody.apply {
                             text = message.body.ifEmpty { "…" }
                             setTextSize(TypedValue.COMPLEX_UNIT_PX, fontSize)
+                            setOnClickListener { holder.viewClicked(item) }
+                            setOnLongClickListener {
+                                holder.viewLongClicked()
+                                true
+                            }
                         }
                         setupReceivedMessageBubble(
                             activity = activity,
@@ -170,9 +184,26 @@ class BlockedThreadAdapter(
     }
 
     private fun copyText() {
-        val message = getSelectedItems().firstOrNull() ?: return
-        activity.copyToClipboard(message.body)
+        val text = getSelectedItems().map { it.body }.filter { it.isNotEmpty() }.joinToString("\n\n")
+        if (text.isEmpty()) {
+            return
+        }
+        activity.copyToClipboard(text)
         finishActMode()
+    }
+
+    private fun shareText() {
+        val message = getSelectedItems().firstOrNull() ?: return
+        if (message.body.isNotEmpty()) {
+            activity.shareTextIntent(message.body)
+        }
+    }
+
+    private fun selectText() {
+        val message = getSelectedItems().firstOrNull() ?: return
+        if (message.body.trim().isNotEmpty()) {
+            SelectTextDialog(activity, message.body)
+        }
     }
 
     private fun askConfirmDelete() {

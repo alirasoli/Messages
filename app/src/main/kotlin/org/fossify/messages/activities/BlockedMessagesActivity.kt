@@ -22,6 +22,8 @@ import org.fossify.messages.models.Conversation
 
 @Suppress("TooManyFunctions")
 class BlockedMessagesActivity : SimpleActivity() {
+    override var isSearchBarEnabled = true
+
     private val binding by viewBinding(ActivityBlockedMessagesBinding::inflate)
     private var allConversations = ArrayList<Conversation>()
     private var lastSearchedText = ""
