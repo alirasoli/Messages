@@ -252,6 +252,12 @@
     <string name="telegram_help">1. Open @BotFather in Telegram and send /newbot to create a bot. Copy the token it gives you.\n2. Send /start to your new bot so it can message you back.\n3. Paste the token above, enable forwarding, then tap the icon in the Chat ID field to detect it automatically, or enter the numeric chat ID yourself. Groups and channels use negative IDs.</string>
     <string name="telegram_only_codes">Only send codes</string>
     <string name="telegram_only_codes_description">Messages without a code are not forwarded. Forwarded messages contain only the code digits.</string>
+    <string name="telegram_only_selected_contacts">Only selected contacts</string>
+    <string name="telegram_only_selected_contacts_description">Only messages from the selected contacts are forwarded. Works together with \"Only send codes\".</string>
+    <string name="telegram_selected_contacts">Selected contacts</string>
+    <string name="telegram_selected_contacts_none">None selected</string>
+    <string name="telegram_selected_contacts_count">%1$d selected</string>
+    <string name="telegram_select_contacts_title">Select contacts</string>
     <string name="telegram_send_test">Send test message</string>
     <string name="telegram_test_success">Test message sent</string>
     <string name="telegram_test_failed">Failed: %1$s</string>

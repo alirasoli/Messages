@@ -1,5 +1,6 @@
 package org.fossify.messages.activities
 
+import android.content.Intent
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
@@ -15,6 +16,7 @@ import org.fossify.messages.R
 import org.fossify.messages.databinding.ActivityTelegramForwardingBinding
 import org.fossify.messages.extensions.config
 import org.fossify.messages.helpers.TelegramApi
+import org.fossify.messages.helpers.TelegramContacts
 import org.fossify.messages.helpers.TelegramForwarder
 
 class TelegramForwardingActivity : SimpleActivity() {
@@ -42,11 +44,22 @@ class TelegramForwardingActivity : SimpleActivity() {
         setupTopAppBar(binding.telegramAppbar, NavigationIcon.Arrow)
         updateTextColors(binding.telegramHolder)
         binding.telegramSendTest.setTextColor(getProperPrimaryColor())
+        updateSelectedContactsSummary()
+    }
+
+    private fun updateSelectedContactsSummary() {
+        val count = TelegramContacts.selectedContactCount(config.telegramSelectedContacts)
+        binding.telegramSelectedContactsValue.text = if (count == 0) {
+            getString(R.string.telegram_selected_contacts_none)
+        } else {
+            getString(R.string.telegram_selected_contacts_count, count)
+        }
     }
 
     private fun setupFields() = binding.apply {
         telegramEnabledSwitch.isChecked = config.telegramForwardingEnabled
         telegramOnlyCodesSwitch.isChecked = config.telegramOnlyCodes
+        telegramOnlySelectedContactsSwitch.isChecked = config.telegramOnlySelectedContacts
         telegramTokenEdittext.setText(config.telegramBotToken)
         telegramChatEdittext.setText(config.telegramChatId)
 
@@ -62,6 +75,15 @@ class TelegramForwardingActivity : SimpleActivity() {
         }
         telegramOnlyCodesSwitch.setOnCheckedChangeListener { _, isChecked ->
             config.telegramOnlyCodes = isChecked
+        }
+        telegramOnlySelectedContactsHolder.setOnClickListener {
+            telegramOnlySelectedContactsSwitch.toggle()
+        }
+        telegramOnlySelectedContactsSwitch.setOnCheckedChangeListener { _, isChecked ->
+            config.telegramOnlySelectedContacts = isChecked
+        }
+        telegramSelectedContactsHolder.setOnClickListener {
+            startActivity(Intent(this@TelegramForwardingActivity, TelegramContactsActivity::class.java))
         }
         telegramTokenEdittext.addTextChangedListener(simpleTextWatcher {
             config.telegramBotToken = telegramTokenEdittext.value

@@ -56,6 +56,8 @@ const val TELEGRAM_FORWARDING_ENABLED = "telegram_forwarding_enabled"
 const val TELEGRAM_BOT_TOKEN = "telegram_bot_token"
 const val TELEGRAM_CHAT_ID = "telegram_chat_id"
 const val TELEGRAM_ONLY_CODES = "telegram_only_codes"
+const val TELEGRAM_ONLY_SELECTED_CONTACTS = "telegram_only_selected_contacts"
+const val TELEGRAM_SELECTED_CONTACTS = "telegram_selected_contacts"
 
 // 4 to 8 digits that are not part of a longer number and are not followed by a "/" or a "."
 const val DEFAULT_CODE_REGEX = "(?<!\\d)\\d{4,8}(?![\\d/.])"

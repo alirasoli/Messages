@@ -136,6 +136,54 @@
                 android:paddingBottom="@dimen/activity_margin"
                 android:text="@string/telegram_only_codes_description" />
 
+            <RelativeLayout
+                android:id="@+id/telegram_only_selected_contacts_holder"
+                style="@style/SettingsHolderSwitchStyle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <org.fossify.commons.views.MyMaterialSwitch
+                    android:id="@+id/telegram_only_selected_contacts_switch"
+                    style="@style/SettingsSwitchStyle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/telegram_only_selected_contacts" />
+
+            </RelativeLayout>
+
+            <org.fossify.commons.views.MyTextView
+                android:id="@+id/telegram_only_selected_contacts_description"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:alpha="0.8"
+                android:paddingStart="@dimen/activity_margin"
+                android:paddingEnd="@dimen/activity_margin"
+                android:paddingBottom="@dimen/activity_margin"
+                android:text="@string/telegram_only_selected_contacts_description" />
+
+            <RelativeLayout
+                android:id="@+id/telegram_selected_contacts_holder"
+                style="@style/SettingsHolderTextViewOneLinerStyle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <org.fossify.commons.views.MyTextView
+                    android:id="@+id/telegram_selected_contacts_label"
+                    style="@style/SettingsTextLabelStyle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/telegram_selected_contacts" />
+
+                <org.fossify.commons.views.MyTextView
+                    android:id="@+id/telegram_selected_contacts_value"
+                    style="@style/SettingsTextValueStyle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentEnd="true"
+                    android:layout_centerVertical="true" />
+
+            </RelativeLayout>
+
             <org.fossify.commons.views.MyTextView
                 android:id="@+id/telegram_send_test"
                 android:layout_width="match_parent"

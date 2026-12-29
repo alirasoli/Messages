@@ -23,6 +23,11 @@ object TelegramForwarder {
         val token = config.telegramBotToken.trim()
         val chatId = config.telegramChatId.trim()
         if (token.isEmpty() || chatId.isEmpty()) return
+        if (config.telegramOnlySelectedContacts &&
+            !TelegramContacts.matchesAddress(config.telegramSelectedContacts, address)
+        ) {
+            return
+        }
         val text = composeMessage(
             address = address,
             senderName = senderName,

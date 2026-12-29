@@ -168,6 +168,13 @@
             android:parentActivityName=".activities.AdvancedSettingsActivity" />
 
         <activity
+            android:name=".activities.TelegramContactsActivity"
+            android:configChanges="orientation"
+            android:exported="false"
+            android:label="@string/telegram_select_contacts_title"
+            android:parentActivityName=".activities.TelegramForwardingActivity" />
+
+        <activity
             android:name=".activities.ManageKeywordExceptionsActivity"
             android:configChanges="orientation"
             android:exported="false"
