@@ -86,9 +86,11 @@ class TelegramContactsActivity : SimpleActivity() {
     private fun loadContacts() {
         binding.telegramContactsPermission.beGone()
         SimpleContactsHelper(this).getAvailableContacts(false) { contacts ->
-            if (isFinishing || isDestroyed) return@getAvailableContacts
-            allContacts = contacts
-            filterContacts()
+            runOnUiThread {
+                if (isFinishing || isDestroyed) return@runOnUiThread
+                allContacts = contacts
+                filterContacts()
+            }
         }
     }
 
