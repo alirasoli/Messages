@@ -16,6 +16,7 @@
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.READ_SYNC_SETTINGS" />
     <uses-permission android:name="android.permission.CALL_PHONE" />
+    <uses-permission android:name="android.permission.INTERNET" />
 
     <uses-permission android:name="android.permission.READ_CONTACTS" />
     <uses-permission
@@ -158,6 +159,20 @@
             android:exported="false"
             android:label="@string/advanced_settings"
             android:parentActivityName=".activities.SettingsActivity" />
+
+        <activity
+            android:name=".activities.TelegramForwardingActivity"
+            android:configChanges="orientation"
+            android:exported="false"
+            android:label="@string/telegram_forwarding"
+            android:parentActivityName=".activities.AdvancedSettingsActivity" />
+
+        <activity
+            android:name=".activities.TelegramContactsActivity"
+            android:configChanges="orientation"
+            android:exported="false"
+            android:label="@string/telegram_select_contacts_title"
+            android:parentActivityName=".activities.TelegramForwardingActivity" />
 
         <activity
             android:name=".activities.ManageKeywordExceptionsActivity"

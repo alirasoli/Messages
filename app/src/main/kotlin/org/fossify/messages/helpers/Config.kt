@@ -134,6 +134,33 @@ class Config(context: Context) : BaseConfig(context) {
         get() = prefs.getBoolean(AUTO_COPY_CODE, true)
         set(autoCopyCode) = prefs.edit().putBoolean(AUTO_COPY_CODE, autoCopyCode).apply()
 
+    var telegramForwardingEnabled: Boolean
+        get() = prefs.getBoolean(TELEGRAM_FORWARDING_ENABLED, false)
+        set(telegramForwardingEnabled) = prefs.edit()
+            .putBoolean(TELEGRAM_FORWARDING_ENABLED, telegramForwardingEnabled).apply()
+
+    var telegramBotToken: String
+        get() = prefs.getString(TELEGRAM_BOT_TOKEN, "")!!
+        set(telegramBotToken) = prefs.edit().putString(TELEGRAM_BOT_TOKEN, telegramBotToken).apply()
+
+    var telegramChatId: String
+        get() = prefs.getString(TELEGRAM_CHAT_ID, "")!!
+        set(telegramChatId) = prefs.edit().putString(TELEGRAM_CHAT_ID, telegramChatId).apply()
+
+    var telegramOnlyCodes: Boolean
+        get() = prefs.getBoolean(TELEGRAM_ONLY_CODES, false)
+        set(telegramOnlyCodes) = prefs.edit().putBoolean(TELEGRAM_ONLY_CODES, telegramOnlyCodes).apply()
+
+    var telegramOnlySelectedContacts: Boolean
+        get() = prefs.getBoolean(TELEGRAM_ONLY_SELECTED_CONTACTS, false)
+        set(telegramOnlySelectedContacts) = prefs.edit()
+            .putBoolean(TELEGRAM_ONLY_SELECTED_CONTACTS, telegramOnlySelectedContacts).apply()
+
+    var telegramSelectedContacts: Set<String>
+        get() = prefs.getStringSet(TELEGRAM_SELECTED_CONTACTS, HashSet<String>())!!
+        set(telegramSelectedContacts) = prefs.edit()
+            .putStringSet(TELEGRAM_SELECTED_CONTACTS, telegramSelectedContacts).apply()
+
     var exportSms: Boolean
         get() = prefs.getBoolean(EXPORT_SMS, true)
         set(exportSms) = prefs.edit().putBoolean(EXPORT_SMS, exportSms).apply()

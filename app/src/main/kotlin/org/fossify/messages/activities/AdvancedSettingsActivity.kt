@@ -1,5 +1,6 @@
 package org.fossify.messages.activities
 
+import android.content.Intent
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
@@ -29,6 +30,9 @@ class AdvancedSettingsActivity : SimpleActivity() {
             topAppBar = binding.advancedSettingsAppbar
         )
         setupCodeRegex()
+        binding.advancedSettingsTelegramHolder.setOnClickListener {
+            startActivity(Intent(this, TelegramForwardingActivity::class.java))
+        }
     }
 
     override fun onResume() {

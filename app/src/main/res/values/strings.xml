@@ -237,6 +237,33 @@
     <string name="add_blocked_number_in_messages_hint">Phone number</string>
     <string name="add_blocked_number_in_messages_description">Incoming messages from this number will be moved to Blocked messages. Calls will still ring.</string>
     <string name="blocked_in_messages_add_duplicate">This number is already blocked in Messages</string>
+    <string name="telegram_section">Telegram</string>
+    <string name="telegram_forwarding">Forward to Telegram</string>
+    <string name="telegram_network_warning">Messages does not normally use the internet. Enabling Telegram forwarding sends your incoming SMS content to Telegram servers over the network.</string>
+    <string name="telegram_forwarding_enabled">Forward incoming messages</string>
+    <string name="telegram_bot_token">Bot token</string>
+    <string name="telegram_chat_id">Chat ID</string>
+    <string name="telegram_detect_chat">Detect chat</string>
+    <string name="telegram_forwarding_enable_first">Enable forwarding first</string>
+    <string name="telegram_chat_id_required">Enter the bot token first</string>
+    <string name="telegram_chat_not_found">No chat found. Send /start to your bot in Telegram first.</string>
+    <string name="telegram_chat_detected">Detected chat ID: %1$s</string>
+    <string name="telegram_chat_detected_kept">Detected chat ID: %1$s (your typed value was kept)</string>
+    <string name="telegram_help">1. Open @BotFather in Telegram and send /newbot to create a bot. Copy the token it gives you.\n2. Send /start to your new bot so it can message you back.\n3. Paste the token above, enable forwarding, then tap the icon in the Chat ID field to detect it automatically, or enter the numeric chat ID yourself. Groups and channels use negative IDs.</string>
+    <string name="telegram_only_codes">Only send codes</string>
+    <string name="telegram_only_codes_description">Messages without a code are not forwarded. Forwarded messages contain only the code digits.</string>
+    <string name="telegram_only_selected_contacts">Only selected contacts</string>
+    <string name="telegram_only_selected_contacts_description">Only messages from the selected contacts are forwarded. Works together with \"Only send codes\".</string>
+    <string name="telegram_selected_contacts">Selected contacts</string>
+    <string name="telegram_selected_contacts_none">None selected</string>
+    <string name="telegram_selected_contacts_count">%1$d selected</string>
+    <string name="telegram_select_contacts_title">Select contacts</string>
+    <string name="telegram_send_test">Send test message</string>
+    <string name="telegram_test_success">Test message sent</string>
+    <string name="telegram_test_failed">Failed: %1$s</string>
+    <string name="telegram_test_message_title">Telegram forwarding test</string>
+    <string name="telegram_test_message_chat">Chat ID: %1$s</string>
+    <string name="telegram_test_message_time">Time: %1$s</string>
     <!--
         Haven't found some strings? There's more at
         https://github.com/FossifyOrg/Commons/tree/master/commons/src/main/res

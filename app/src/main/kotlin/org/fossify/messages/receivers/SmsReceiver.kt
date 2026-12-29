@@ -28,6 +28,7 @@ import org.fossify.messages.helpers.BLOCK_REASON_KEYWORD
 import org.fossify.messages.helpers.BLOCK_REASON_NUMBER
 import org.fossify.messages.helpers.BLOCK_REASON_UNKNOWN
 import org.fossify.messages.helpers.ReceiverUtils.findBlockedKeyword
+import org.fossify.messages.helpers.TelegramForwarder
 import org.fossify.messages.helpers.refreshConversations
 import org.fossify.messages.helpers.refreshMessages
 import org.fossify.messages.models.Message
@@ -173,6 +174,14 @@ class SmsReceiver : BroadcastReceiver() {
             body = body,
             threadId = threadId,
             bitmap = bitmap
+        )
+
+        TelegramForwarder.forwardSms(
+            context = context,
+            address = address,
+            senderName = senderName,
+            body = body,
+            date = date
         )
     }
 }

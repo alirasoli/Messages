@@ -103,6 +103,28 @@
                 android:padding="@dimen/activity_margin"
                 android:textSize="@dimen/bigger_text_size" />
 
+            <TextView
+                android:id="@+id/advanced_settings_telegram_label"
+                style="@style/SettingsSectionLabelStyle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/telegram_section" />
+
+            <RelativeLayout
+                android:id="@+id/advanced_settings_telegram_holder"
+                style="@style/SettingsHolderTextViewOneLinerStyle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <org.fossify.commons.views.MyTextView
+                    android:id="@+id/advanced_settings_telegram"
+                    style="@style/SettingsTextLabelStyle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/telegram_forwarding" />
+
+            </RelativeLayout>
+
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 </androidx.coordinatorlayout.widget.CoordinatorLayout>
