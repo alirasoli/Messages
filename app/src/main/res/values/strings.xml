@@ -244,11 +244,12 @@
     <string name="telegram_bot_token">Bot token</string>
     <string name="telegram_chat_id">Chat ID</string>
     <string name="telegram_detect_chat">Detect chat</string>
+    <string name="telegram_forwarding_enable_first">Enable forwarding first</string>
     <string name="telegram_chat_id_required">Enter the bot token first</string>
     <string name="telegram_chat_not_found">No chat found. Send /start to your bot in Telegram first.</string>
     <string name="telegram_chat_detected">Detected chat ID: %1$s</string>
     <string name="telegram_chat_detected_kept">Detected chat ID: %1$s (your typed value was kept)</string>
-    <string name="telegram_help">1. Open @BotFather in Telegram and send /newbot to create a bot. Copy the token it gives you.\n2. Send /start to your new bot so it can message you back.\n3. Paste the token above, enable forwarding, then tap Detect chat, or enter the numeric chat ID yourself. Groups and channels use negative IDs.</string>
+    <string name="telegram_help">1. Open @BotFather in Telegram and send /newbot to create a bot. Copy the token it gives you.\n2. Send /start to your new bot so it can message you back.\n3. Paste the token above, enable forwarding, then tap the icon in the Chat ID field to detect it automatically, or enter the numeric chat ID yourself. Groups and channels use negative IDs.</string>
     <string name="telegram_only_codes">Only send codes</string>
     <string name="telegram_only_codes_description">Messages without a code are not forwarded. Forwarded messages contain only the code digits.</string>
     <string name="telegram_send_test">Send test message</string>

@@ -9,6 +9,7 @@ import java.util.Locale
 
 object TelegramForwarder {
     private const val TIME_FORMAT = "yyyy-MM-dd HH:mm"
+    private const val BODY_SEPARATOR = "──────────────"
 
     fun forwardSms(
         context: Context,
@@ -54,7 +55,8 @@ object TelegramForwarder {
                 append("<b>${escapeHtml(displayName)}</b>\n")
             }
             append("<code>${escapeHtml(address)}</code>\n")
-            append("<i>${escapeHtml(formatDate(date))}</i>\n\n")
+            append("<i>${escapeHtml(formatDate(date))}</i>\n")
+            append("$BODY_SEPARATOR\n\n")
             if (codeRange == null) {
                 append(escapeHtml(body))
             } else {

@@ -3,6 +3,7 @@ package org.fossify.messages.activities
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
+import org.fossify.commons.extensions.getProperPrimaryColor
 import org.fossify.commons.extensions.showErrorToast
 import org.fossify.commons.extensions.toast
 import org.fossify.commons.extensions.updateTextColors
@@ -20,6 +21,10 @@ class TelegramForwardingActivity : SimpleActivity() {
 
     private val binding by viewBinding(ActivityTelegramForwardingBinding::inflate)
 
+    private companion object {
+        const val DISABLED_ALPHA = 0.4f
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(binding.root)
@@ -36,6 +41,7 @@ class TelegramForwardingActivity : SimpleActivity() {
         super.onResume()
         setupTopAppBar(binding.telegramAppbar, NavigationIcon.Arrow)
         updateTextColors(binding.telegramHolder)
+        binding.telegramSendTest.setTextColor(getProperPrimaryColor())
     }
 
     private fun setupFields() = binding.apply {
@@ -65,7 +71,7 @@ class TelegramForwardingActivity : SimpleActivity() {
             config.telegramChatId = telegramChatEdittext.value
             updateActionAvailability()
         })
-        telegramDetectChat.setOnClickListener { detectChat() }
+        telegramChatLayout.setEndIconOnClickListener { detectChat() }
         telegramSendTest.setOnClickListener { sendTestMessage() }
         updateActionAvailability()
     }
@@ -74,11 +80,15 @@ class TelegramForwardingActivity : SimpleActivity() {
         val enabled = config.telegramForwardingEnabled
         val hasToken = config.telegramBotToken.isNotBlank()
         val hasChatId = config.telegramChatId.isNotBlank()
-        telegramDetectChat.isEnabled = enabled && hasToken
         telegramSendTest.isEnabled = enabled && hasToken && hasChatId
+        telegramSendTest.alpha = if (telegramSendTest.isEnabled) 1f else DISABLED_ALPHA
     }
 
     private fun detectChat() {
+        if (!config.telegramForwardingEnabled) {
+            toast(R.string.telegram_forwarding_enable_first)
+            return
+        }
         val token = config.telegramBotToken.trim()
         if (token.isEmpty()) {
             toast(R.string.telegram_chat_id_required)

@@ -40,7 +40,6 @@
                 android:layout_height="wrap_content"
                 android:layout_margin="@dimen/activity_margin"
                 android:background="@drawable/telegram_warning_background"
-                android:justificationMode="inter_word"
                 android:padding="@dimen/activity_margin"
                 android:text="@string/telegram_network_warning"
                 android:textSize="@dimen/bigger_text_size" />
@@ -86,7 +85,10 @@
                 android:layout_marginStart="@dimen/activity_margin"
                 android:layout_marginTop="@dimen/small_margin"
                 android:layout_marginEnd="@dimen/activity_margin"
-                android:hint="@string/telegram_chat_id">
+                android:hint="@string/telegram_chat_id"
+                app:endIconContentDescription="@string/telegram_detect_chat"
+                app:endIconDrawable="@drawable/ic_telegram_detect"
+                app:endIconMode="custom">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/telegram_chat_edittext"
@@ -98,21 +100,11 @@
 
             </org.fossify.commons.views.MyTextInputLayout>
 
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/telegram_detect_chat"
-                style="@style/Widget.Material3.Button.OutlinedButton"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/activity_margin"
-                android:layout_marginEnd="@dimen/activity_margin"
-                android:text="@string/telegram_detect_chat" />
-
             <org.fossify.commons.views.MyTextView
                 android:id="@+id/telegram_help"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:alpha="0.8"
-                android:justificationMode="inter_word"
                 android:paddingStart="@dimen/activity_margin"
                 android:paddingTop="@dimen/activity_margin"
                 android:paddingEnd="@dimen/activity_margin"
@@ -144,14 +136,16 @@
                 android:paddingBottom="@dimen/activity_margin"
                 android:text="@string/telegram_only_codes_description" />
 
-            <com.google.android.material.button.MaterialButton
+            <org.fossify.commons.views.MyTextView
                 android:id="@+id/telegram_send_test"
-                style="@style/Widget.Material3.Button"
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/activity_margin"
-                android:layout_marginEnd="@dimen/activity_margin"
-                android:text="@string/telegram_send_test" />
+                android:layout_marginTop="@dimen/small_margin"
+                android:background="@drawable/ripple_all_corners"
+                android:gravity="center"
+                android:padding="@dimen/activity_margin"
+                android:text="@string/telegram_send_test"
+                android:textSize="@dimen/bigger_text_size" />
 
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
