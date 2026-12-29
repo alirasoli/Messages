@@ -31,6 +31,7 @@ import org.fossify.commons.extensions.getProperBackgroundColor
 import org.fossify.commons.extensions.getProperPrimaryColor
 import org.fossify.commons.extensions.getProperTextColor
 import org.fossify.commons.extensions.hideKeyboard
+import org.fossify.commons.extensions.notificationManager
 import org.fossify.commons.extensions.openNotificationSettings
 import org.fossify.commons.extensions.toast
 import org.fossify.commons.extensions.underlineText
@@ -62,6 +63,7 @@ import org.fossify.messages.extensions.conversationsDB
 import org.fossify.messages.extensions.getConversations
 import org.fossify.messages.extensions.getMessages
 import org.fossify.messages.extensions.insertOrUpdateConversation
+import org.fossify.messages.extensions.markThreadMessagesRead
 import org.fossify.messages.extensions.messagesDB
 import org.fossify.messages.helpers.SEARCHED_MESSAGE_ID
 import org.fossify.messages.helpers.THREAD_ID
@@ -180,6 +182,7 @@ class MainActivity : SimpleActivity() {
                 R.id.show_recycle_bin -> launchRecycleBin()
                 R.id.show_archived -> launchArchivedConversations()
                 R.id.show_blocked_messages -> launchBlockedMessages()
+                R.id.mark_all_as_read -> markAllAsRead()
                 R.id.settings -> launchSettings()
                 R.id.about -> launchAbout()
                 else -> return@setOnMenuItemClickListener false
@@ -192,6 +195,36 @@ class MainActivity : SimpleActivity() {
         binding.mainMenu.requireToolbar().menu.apply {
             findItem(R.id.show_recycle_bin).isVisible = config.useRecycleBin
             findItem(R.id.show_archived).isVisible = config.isArchiveAvailable
+            findItem(R.id.mark_all_as_read).isVisible =
+                (binding.conversationsList.adapter as? ConversationsAdapter)?.currentList?.any { !it.read } == true
+        }
+    }
+
+    private fun markAllAsRead() {
+        ensureBackgroundThread {
+            val unreadConversations = try {
+                conversationsDB.getUnreadConversations()
+            } catch (_: RuntimeException) {
+                emptyList()
+            }
+            unreadConversations.forEach { conversation ->
+                markThreadMessagesRead(conversation.threadId)
+                notificationManager.cancel(conversation.threadId.hashCode())
+            }
+
+            runOnUiThread {
+                val adapter = binding.conversationsList.adapter as? ConversationsAdapter ?: return@runOnUiThread
+                val updatedConversations = adapter.currentList.map { conversation ->
+                    if (conversation.read && conversation.unreadCount == 0) {
+                        conversation
+                    } else {
+                        conversation.copy(read = true, unreadCount = 0)
+                    }
+                }
+                adapter.updateConversations(ArrayList(updatedConversations)) {
+                    refreshMenuItems()
+                }
+            }
         }
     }
 
@@ -426,6 +459,7 @@ class MainActivity : SimpleActivity() {
                     if (!cached) {
                         showOrHidePlaceholder(currentList.isEmpty())
                     }
+                    refreshMenuItems()
                 }
             }
         } catch (_: Exception) {
