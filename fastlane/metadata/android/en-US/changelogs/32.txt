@@ -1,0 +1,12 @@
+Added:
+
+• Forward incoming SMS to Telegram with a bot token and chat ID, chat detection, test message, codes-only mode, and selected-contacts filter
+• Search and Mark all as read for Blocked messages, plus Mark all as read on the main conversations list
+• Blocked chat menu to restore or delete the conversation, and long-press actions for copy, share, select text, restore, and delete
+• Blocked chats now use the main chat bubble layout with paging and date separators
+• Faster loading for blocked conversations with many messages
+
+Changed:
+
+• About page email row now says "Contact Us"
+• Blocked messages search bar and overflow menu now match the main page

@@ -6,6 +6,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.14.0] - 2026-12-30
+### Added
+- Added Telegram forwarding for incoming SMS with bot token and chat ID setup, chat ID detection, a test message, a codes-only mode, and a selected-contacts filter
+- Added search and "Mark all as read" to Blocked messages, plus "Mark all as read" on the main conversations list
+- Added a blocked chat three-dot menu to restore or delete the whole conversation
+- Added long-press actions in blocked chats for copy, share, select text, restore, delete, and select all
+- Blocked chats now use the main chat bubble layout with date separators and paged loading
+- Blocked conversations now load faster when many blocked messages exist
+
+### Changed
+- About page email row now reads "Contact Us"
+- Blocked messages search bar and overflow menu now match the main page
+
+### Fixed
+- Fixed long-pressing blocked messages not opening the contextual action menu
+- Fixed missing overflow menu in blocked chats
+
 ## [1.13.0] - 2026-12-24
 ### Added
 - Blocking a number in Messages now soft-blocks it: new SMS and MMS messages are captured under Blocked messages instead of using Android's system block list
@@ -356,7 +373,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [#829]: https://github.com/FossifyOrg/Messages/issues/829
 [#834]: https://github.com/FossifyOrg/Messages/issues/834
 
-[Unreleased]: https://github.com/alirasoli/Messages/compare/1.13.0...HEAD
+[Unreleased]: https://github.com/alirasoli/Messages/compare/1.14.0...HEAD
+[1.14.0]: https://github.com/alirasoli/Messages/releases/tag/1.14.0
 [1.13.0]: https://github.com/alirasoli/Messages/releases/tag/1.13.0
 [1.12.1]: https://github.com/alirasoli/Messages/compare/1.12.0...1.12.1
 [1.12.0]: https://github.com/alirasoli/Messages/compare/1.11.1...1.12.0
