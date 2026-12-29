@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: build-fork-${{ github.ref }}
+  group: build-fork-${{ github.sha }}
   cancel-in-progress: true
 
 jobs:

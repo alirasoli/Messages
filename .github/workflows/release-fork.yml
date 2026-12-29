@@ -34,13 +34,12 @@ jobs:
       - name: Wait for the build of this commit
         run: |
           for i in $(seq 1 30); do
-            RUN_ID=$(gh run list --workflow build-fork.yml --commit "$GITHUB_SHA" --json databaseId,status,conclusion \
-              --jq '[.[] | select(.conclusion != "cancelled")] | first | .databaseId // empty')
+            RUN_ID=$(gh run list --workflow build-fork.yml --commit "$GITHUB_SHA" --json databaseId,conclusion \
+              --jq '[.[] | select(.conclusion == "success")] | first | .databaseId // empty')
             [ -n "$RUN_ID" ] && break
             sleep 20
           done
-          [ -n "$RUN_ID" ] || { echo "No Build fork APK run found for $GITHUB_SHA" >&2; exit 1; }
-          gh run watch "$RUN_ID" --exit-status
+          [ -n "$RUN_ID" ] || { echo "No successful Build fork APK run found for $GITHUB_SHA" >&2; exit 1; }
           echo "RUN_ID=$RUN_ID" >> "$GITHUB_ENV"
 
       - name: Download build artifact
