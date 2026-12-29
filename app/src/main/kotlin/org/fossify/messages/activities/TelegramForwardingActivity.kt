@@ -59,9 +59,15 @@ class TelegramForwardingActivity : SimpleActivity() {
         telegramTokenEdittext.setText(config.telegramBotToken)
         telegramChatEdittext.setText(config.telegramChatId)
 
+        telegramEnabledHolder.setOnClickListener {
+            telegramEnabledSwitch.toggle()
+        }
         telegramEnabledSwitch.setOnCheckedChangeListener { _, isChecked ->
             config.telegramForwardingEnabled = isChecked
             updateActionAvailability()
+        }
+        telegramOnlyCodesHolder.setOnClickListener {
+            telegramOnlyCodesSwitch.toggle()
         }
         telegramOnlyCodesSwitch.setOnCheckedChangeListener { _, isChecked ->
             config.telegramOnlyCodes = isChecked
